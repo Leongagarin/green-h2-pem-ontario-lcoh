@@ -18,7 +18,7 @@ An end-to-end simulated process design, equipment sizing, Levelized Cost of Hydr
 | **316SS Intercooler Optimum** | **35 °C** (`8.95 m²`, `$31,339` CAPEX, `$48,908/yr` total) | Balances 316SS HX CAPEX vs. compressor OPEX; `40 °C` is within `+$164/yr` (`+0.34%`) and flips optimal below `$0.052/kWh` |
 | **API 618 Safety Screening** | **3-Stage Limit Flagged (`172.7 °C` @ 20 bar; `147.8 °C` @ 32.5 bar)** | Exceeds `150 °C` H₂ limit at 20 bar (`+2.2 °C` margin at 32.5 bar); motivates Phase 2 trade study: `30 bar` + `35 °C` IC (`~145 °C` est.) vs. 4-stage train (`~136 °C` est.) |
 | **608 kW Waste-Heat Recovery** | **-$0.52/kg H₂** net credit at `$0.08/kWh` (`-$0.77/kg` at `$0.03/kWh`) | Industrial heat pump (`COP = 3.5`, `85%` capture) converts `75 °C` stack heat to `724 kW_th` @ `110 °C` |
-| **Ontario Static LCOH (`8,000 hrs/yr`)** | **$3.16/kg** (Cheapest) · **$6.20/kg** (Industrial) · **$9.84/kg** (Peak) | Verified via full 20-year DCF (`NPV = $0.00`, `IRR = 8.0%` real WACC) |
+| **Ontario Static LCOH (`8,000 hrs/yr`)** | **$3.16/kg** (Nuclear Surplus) · **$6.20/kg** (Industrial) · **$9.84/kg** (Peak) | Verified via full 20-year DCF (`NPV = $0.00`, `IRR = 8.0%` real WACC) |
 | **IESO Smart Hourly Dispatch** | **$4.63/kg H₂** (`75.2%` CF, shut off `> $0.0925/kWh`) | Cuts Net LCOH by **-$0.77/kg (-14.2%)** in comparison to running 24/7 (`$5.39/kg`) with zero added hardware |
 
 ---
@@ -53,12 +53,12 @@ An end-to-end simulated process design, equipment sizing, Levelized Cost of Hydr
 * **Ontario Tariff Scenarios (`8,000 hrs/yr`, `333.3 tonnes H₂/yr`):**
   * **Surplus Nuclear (`$0.03/kWh`):** `$3.93/kg` Gross → **`$3.16/kg` Net** *(beats grey H₂ at `$2.50–$3.50/kg`)*
   * **Industrial Baseline (`$0.08/kWh`):** `$6.71/kg` Gross → **`$6.20/kg` Net** *(heavy-duty transit diesel parity)*
-  * **Peak Grid (`$0.14/kWh`):** `$10.06/kg` Gross → **`$9.84/kg` Net** *(uneconomic — motivates hourly curtailment)*
-* **2D Sensitivity Heatmap:** Demonstrates the CAPEX-utilization trade-off—running `8,000 hrs/yr` at `$0.05/kWh` (`$4.37/kg`) outperforms running `4,000 hrs/yr` at `$0.02/kWh` (`$4.88/kg`) because halving runtime doubles fixed CAPEX/kg.
+  * **Peak Grid (`$0.14/kWh`):** `$10.06/kg` Gross → **`$9.84/kg` Net** *(uneconomic)*
+* **2D Sensitivity Heatmap:** Demonstrates the CAPEX-utilization trade-off, running `8,000 hrs/yr` at `$0.05/kWh` (`$4.37/kg`) outperforms running `4,000 hrs/yr` at `$0.02/kWh` (`$4.88/kg`) because halving runtime doubles fixed CAPEX/kg.
 
 ### 4. Ontario IESO Hourly Dispatch Optimizer (`ieso_h2_dispatch.py`)
-* Simulates 8,760 hourly prices bounded by official **IESO Market Renewal** limits (`-$0.10/kWh` floor to `+$2.00/kWh` MMCP cap, including heavy-tailed scarcity spikes) and sweeps 95 shut-off thresholds.
-* **Result:** Automatically curtailing the priciest `24.8%` of hours (`> $0.0925/kWh`) cuts average paid electricity from `$0.0701` to **`$0.0460/kWh`** and reduces Net LCOH from `$5.39/kg` to **`$4.63/kg H₂`** (`274.4 tonnes/yr`).
+* Simulates 8,760 hourly prices bounded by official **IESO Market Renewal** limits (`-$0.10/kWh` floor to `+$2.00/kWh` MMCP cap, including heavy-tailed scarcity spikes) and sweeps 95 different shut-off thresholds.
+* **Result:** Automatically shutting off the priciest `24.8%` of hours (`> $0.0925/kWh`) cuts average paid electricity from `$0.0701` to **`$0.0460/kWh`** and reduces Net LCOH from `$5.39/kg` to **`$4.63/kg H₂`** with `274.4 tonnes/yr` produced.
 
 ---
 
