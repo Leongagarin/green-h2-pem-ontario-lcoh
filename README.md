@@ -1,9 +1,9 @@
 # 1,000 kg/day PEM Green Hydrogen & 350-Bar Compression Plant — Ontario Techno-Economic Model
 
-**Author:** Leon Gagarin — Chemical Engineering, University of Toronto  
-**Tools:** Aspen Plus V14 (`PENG-ROB`) · Microsoft Excel (670 Live Formulas, 20-Yr DCF) · Python (`NumPy`, `Pandas`, `Matplotlib`)
+**Author:** Leon Gagarin - Chemical Engineering, University of Toronto  
+**Tools:** Aspen Plus V14 (`PENG-ROB`) · Microsoft Excel (20-Yr DCF) · Python (`NumPy`, `Pandas`, `Matplotlib`)
 
-An end-to-end conceptual process design, equipment sizing, Levelized Cost of Hydrogen (LCOH) financial model, and 8,760-hour Ontario IESO grid-dispatch optimizer for a heavy-duty transit green hydrogen refueling depot (~25–30 fuel-cell buses/day).
+An end-to-end simulated process design, equipment sizing, Levelized Cost of Hydrogen (LCOH) financial model, and 8,760-hour Ontario IESO grid-usage optimizer for a heavy-duty transit green hydrogen refueling depot (~25–30 fuel-cell buses/day).
 
 ![Ontario IESO Hourly Dispatch Optimization](ieso_dispatch_optimization.png)
 
