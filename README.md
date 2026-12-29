@@ -1,4 +1,4 @@
-# 1,000 kg/day PEM Green Hydrogen & 350-Bar Compression Plant — Ontario Techno-Economic Model
+# 1,000 kg/day PEM Green Hydrogen & 350-Bar Compression Plant - Ontario Techno-Economic Model
 
 **Author:** Leon Gagarin - Chemical Engineering, University of Toronto  
 **Tools:** Aspen Plus V14 (`PENG-ROB`) · Microsoft Excel (20-Yr DCF) · Python (`NumPy`, `Pandas`, `Matplotlib`)
@@ -16,7 +16,7 @@ An end-to-end simulated process design, equipment sizing, Levelized Cost of Hydr
 | **Plant Scale & Mass Closure** | **1,000 kg/day H₂** (`2.25 MW` PEM stack; `0.0000%` closure error) | Steady-state `41.67 kg/hr` H₂ (`41.6662 kg/hr` in Aspen V14) delivered dry at `350 bar` |
 | **Total Specific Energy (`SEC_tot`)** | **55.77 kWh/kg H₂** (`2,324 kW` total at `20 bar` baseline) | `54.0 kWh/kg` PEM stack DC + `1.77 kWh/kg` feed pump & 3-stage compression |
 | **316SS Intercooler Optimum** | **35 °C** (`8.95 m²`, `$31,339` CAPEX, `$48,908/yr` total) | Balances 316SS HX CAPEX vs. compressor OPEX; `40 °C` is within `+$164/yr` (`+0.34%`) and flips optimal below `$0.052/kWh` |
-| **API 618 Safety Screening** | **3-Stage Limit Flagged (`172.7 °C` @ 20 bar; `147.8 °C` @ 32.5 bar)** | Exceeds `150 °C` H₂ limit at 20 bar (`+2.2 °C` margin at 32.5 bar); motivates Phase 2 trade study: `30 bar` + `35 °C` IC (`~145 °C` est.) vs. 4-stage train (`~136 °C` est.) |
+| **API 618 Safety Screening** | **3-Stage Limit Flagged (`172.7 °C` @ 20 bar; `147.8 °C` @ 32.5 bar)** | Exceeds `150 °C` H₂ limit at 20 bar (`+2.2 °C` margin at 32.5 bar); motivates follow-up study: `30 bar` + `35 °C` IC (`~145 °C` est.) vs. 4-stage train (`~136 °C` est.) |
 | **608 kW Waste-Heat Recovery** | **-$0.52/kg H₂** net credit at `$0.08/kWh` (`-$0.77/kg` at `$0.03/kWh`) | Industrial heat pump (`COP = 3.5`, `85%` capture) converts `75 °C` stack heat to `724 kW_th` @ `110 °C` |
 | **Ontario Static LCOH (`8,000 hrs/yr`)** | **$3.16/kg** (Nuclear Surplus) · **$6.20/kg** (Industrial) · **$9.84/kg** (Peak) | Verified via full 20-year DCF (`NPV = $0.00`, `IRR = 8.0%` real WACC) |
 | **IESO Smart Hourly Dispatch** | **$4.63/kg H₂** (`75.2%` CF, shut off `> $0.0925/kWh`) | Cuts Net LCOH by **-$0.77/kg (-14.2%)** in comparison to running 24/7 (`$5.39/kg`) with zero added hardware |
@@ -27,6 +27,7 @@ An end-to-end simulated process design, equipment sizing, Levelized Cost of Hydr
 
 | File | Description |
 | :--- | :--- |
+| `Green_H2_Design_Brief_Leon_Gagarin.pdf` | 2-page technical design brief summarizing the Aspen flowsheet, 316SS cooler sizing, API 618 screening, 20-year DCF LCOH model, and Ontario IESO dispatch results. |
 | `Green_H2_PEM_Plant.apw` | Converged Aspen Plus V14 process simulation (`PENG-ROB`) containing the PEM electrolysis flowsheet, 3-stage 350-bar compression train, `S-PRESS` (12-case) sweep, and `S-TEMP` (49-case) sensitivity grid. |
 | `Green_H2_Plant_Model_GagarinL_Final.xlsx` | Complete live Excel workbook (`Design Basis & MEB`, `Opt_Studies`, `Equipment_Sizing`, `LCOH_Economics`) with 670 formulas, 2D sensitivity heatmap, 20-year DCF proof, and 6 charts. |
 | `ieso_h2_dispatch.py` | 8,760-hour Ontario IESO dispatch & LCOH optimizer using official IESO settlement bounds (`[-$0.10, +$2.00/kWh]`) and a `--csv` loader for historical hourly price datasets. |
@@ -39,13 +40,13 @@ An end-to-end simulated process design, equipment sizing, Levelized Cost of Hydr
 ## Technical Architecture
 
 ### 1. Aspen Plus V14 Process Simulation (`PENG-ROB`)
-* **Flowsheet Scope:** Deionized water feed pumping (`1 → 20 bar`), stoichiometric PEM water electrolysis (`75 °C`, `20%` single-pass conversion), vapor-liquid knockout drying, and 3-stage equal-ratio intercooled compression to `350 bar` (`75%` isentropic, `95%` mechanical efficiency).
+* **Flowsheet Scope:** Deionized water feed pumping (`1 → 20 bar`), stoichiometric PEM water electrolysis (`75 °C`, `20%` single-pass conversion), membrane separation (`S6-WETO2` anode vs. `S5-WETH2` cathode), vapor-liquid knockout drying, and 3-stage equal-ratio intercooled compression to `350 bar` (`75%` isentropic, `95%` mechanical efficiency).
 * **Parametric Studies Converged:**
   * **`S-PRESS` (12 cases, 5.0–32.5 bar):** Maps compressor shaft work, stage discharge temperatures, and total `SEC` across PEM stack pressures.
-  * **`S-TEMP` (49-case 7×7 grid, 30–60 °C):** Sweeps intercooler outlet temperatures (`IC1` & `IC2`) to quantify the trade-off between compression power and exchanger duty.
+  * **`S-TEMP` (49-case 7×7 grid, 30–60 °C):** Sweeps intercooler outlet temperatures (`B9-COOL1` & `B-COOL2`) to quantify the trade-off between compression power and exchanger duty.
 
 ### 2. Equipment Sizing & API 618 Safety (`Equipment_Sizing` Tab)
-* Sizes Type **316 Stainless Steel** high-pressure shell-and-tube coolers (`IC1`, `IC2`, `AFT`) via counter-current **LMTD** (`A = Q / (U · ΔT_LM)`, `U = 150 W/(m²·K)`, `25 → 35 °C` cooling-tower water) and calculates required cooling-water flow (`93.7 L/min` at `35 °C`).
+* Sizes Type **316 Stainless Steel** high-pressure shell-and-tube coolers (`B9-COOL1`, `B-COOL2`, `B-COOL3`) via counter-current **LMTD** (`A = Q / (U · ΔT_LM)`, `U = 150 W/(m²·K)`, `25 → 35 °C` cooling-tower water) and calculates required cooling-water flow (`93.7 L/min` at `35 °C`).
 * Screens every `S-PRESS` operating point against the **API 618 `150 °C` reciprocating hydrogen compressor discharge limit** and a conservative `145 °C` target, proving a 3-stage train at `20 bar` (`172.7 °C`) is thermally infeasible and motivating a second study between a `30 bar` stack with `35 °C` intercooling (`~145 °C` est.) or a 4-stage compression train (`r = 2.045`, `~136 °C` est.).
 
 ### 3. Techno-Economic LCOH & 608 kW Heat Pump (`LCOH_Economics` Tab)

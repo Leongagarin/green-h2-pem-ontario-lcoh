@@ -1,9 +1,9 @@
 """
 Ontario IESO Hourly Dispatch & LCOH Optimizer
 1,000 kg/day PEM Green Hydrogen & 350-Bar Compression Plant
-Author: Leon Gagarin (University of Toronto — Chemical Engineering)
+Author: Leon Gagarin (University of Toronto - Chemical Engineering)
 
-Synced with: Green_H2_Plant_Model_GagarinL_v3.xlsx (Aspen Plus V14, Peng-Robinson EOS)
+Synced with: Green_H2_Plant_Model_GagarinL_Final.xlsx (Aspen Plus V14, Peng-Robinson EOS)
 
 Usage:
     python ieso_h2_dispatch.py                  # Run with calibrated 8,760-hr Ontario IESO profile
@@ -18,7 +18,7 @@ import pandas as pd
 import matplotlib.pyplot as plt
 
 # ==============================================================================
-# 1. PLANT & FINANCIAL CONSTANTS (Matched to Green_H2_Plant_Model_GagarinL_v3.xlsx)
+# 1. PLANT & FINANCIAL CONSTANTS (Matched to Green_H2_Plant_Model_GagarinL_Final.xlsx)
 # ==============================================================================
 H2_HOURLY_KG   = 1000.0 / 24.0           # 41.6667 kg/hr H2 output (Aspen V14: 41.6662 kg/hr)
 SEC_TOT        = 55.7658732              # kWh/kg H2 (20 bar Aspen S-PRESS: stack + comp + pump)
@@ -275,7 +275,7 @@ def plot_results(
         label=f"Plant OFF (Curtailed): {len(sorted_p) - cutoff_hr:,} peak hrs",
     )
     ax2.plot(hrs_axis, np.minimum(sorted_p, y_vis_max), color="#1A202C", linewidth=1.6)
-    ax2.axhline(p_cap_opt, color="#2C5282", linestyle="--", linewidth=1.5, label=f"Optimal Shut-Off Ceiling (${p_cap_opt:.3f}/kWh)")
+    ax2.axhline(p_cap_opt, color="#2C5282", linestyle="--", linewidth=1.5, label=f"Optimal Shut-Off Ceiling (${p_cap_opt:.4f}/kWh)")
     ax2.axvline(cutoff_hr, color="#2C5282", linestyle=":", linewidth=1.3)
 
     # Note on true heavy-tail scarcity spikes beyond display axis (placed cleanly left of vertical cutoff)
