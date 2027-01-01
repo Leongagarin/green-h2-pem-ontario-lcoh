@@ -1,7 +1,7 @@
 """
 Ontario IESO Hourly Dispatch & LCOH Optimizer
 1,000 kg/day PEM Green Hydrogen & 350-Bar Compression Plant
-Author: Leon Gagarin (University of Toronto - Chemical Engineering)
+Author: Leon Gagarin - Chemical Engineering, University of Toronto
 
 Synced with: Green_H2_Plant_Model_GagarinL_Final.xlsx (Aspen Plus V14, Peng-Robinson EOS)
 
@@ -40,8 +40,8 @@ Q_IN_HP        = Q_WASTE_KW * HP_CAPTURE_EFF        # 517.08 kW_th captured
 W_HP_KW        = Q_IN_HP / (HP_COP - 1.0)           # 206.83 kW_e electric draw
 Q_OUT_HP       = Q_IN_HP + W_HP_KW                  # 723.92 kW_th upgraded heat delivered
 HEAT_PRICE     = 0.06                               # CAD/kWh_th displaced natural gas / district heat
-HP_CAPEX       = Q_OUT_HP * 480.0                   # $347,480 installed heat pump skid
-HP_FIXED_YR    = HP_CAPEX * (CRF + 0.02)            # $42,341.21/yr (HP mortgage + 2% O&M)
+HP_CAPEX       = Q_OUT_HP * 480.0                   # $347,480 installed industrial heat pump unit
+HP_FIXED_YR    = HP_CAPEX * (CRF + 0.02)            # $42,341.21/yr (annualized CAPEX + 2% O&M)
 
 # Official IESO Market Renewal Settlement Bounds (CAD/kWh)
 IESO_FLOOR_CAD_KWH = -0.10               # -$100/MWh settlement floor
@@ -79,7 +79,7 @@ def generate_ontario_ieso_prices(seed: int = 42) -> np.ndarray:
     # Layer 5a: Moderate grid price spikes (~3% of hours: +$0.08 to +$0.22/kWh)
     mod_spikes = np.where(rng.random(8760) < 0.03, rng.uniform(0.08, 0.22, 8760), 0.0)
 
-    # Layer 5b: Rare high-scarcity / 5CP-style Ontario spikes (~25 hrs/yr: +$0.40 to +$1.50/kWh)
+    # Layer 5b: Rare high-scarcity Ontario price spikes (~25 hrs/yr: +$0.40 to +$1.50/kWh)
     scarcity_spikes = np.where(
         rng.random(8760) < (25.0 / 8760.0),
         rng.uniform(0.40, 1.50, 8760),
@@ -161,7 +161,7 @@ def evaluate_dispatch(prices: np.ndarray, p_cap: float, use_hp: bool = True) -> 
 
 
 # ==============================================================================
-# 4. PUBLICATION-QUALITY 2-PANEL PORTFOLIO CHART
+# 4. 2-PANEL DISPATCH OPTIMIZATION CHART
 # ==============================================================================
 def plot_results(
     prices: np.ndarray,
@@ -181,7 +181,7 @@ def plot_results(
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13.6, 5.4), dpi=300)
     fig.patch.set_facecolor("white")
 
-    # --- LEFT PANEL: Net LCOH vs. Capacity Factor (The Idle-Factory vs. Peak-Price U-Curve) ---
+    # --- LEFT PANEL: Net LCOH vs. Plant Capacity Factor ---
     ax1.plot(
         df_hp_off["capacity_factor_pct"],
         df_hp_off["net_lcoh_cad_kg"],
@@ -300,7 +300,7 @@ def plot_results(
     ax2.legend(loc="upper left", fontsize=8, frameon=True, facecolor="white", framealpha=0.92)
 
     fig.suptitle(
-        "1,000 kg/day PEM Green Hydrogen Plant — Ontario IESO Hourly Dispatch Optimization",
+        "1,000 kg/day PEM Green Hydrogen Plant - Ontario IESO Hourly Dispatch Optimization",
         fontsize=13,
         fontweight="bold",
         color="#1B365D",
